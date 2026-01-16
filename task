@@ -1,0 +1,134 @@
+import requests
+import matplotlib.pyplot as plt
+
+# -----------------------------
+# CONFIGURATION
+# -----------------------------
+API_KEY = "YOUR_API_KEY"   # Replace with your OpenWeatherMap API key
+CITY = "Delhi"
+
+# -----------------------------
+# FETCH WEATHER DATA
+# -----------------------------
+url = f"http://api.openweathermap.org/data/2.5/forecast?q={CITY}&appid={API_KEY}&units=metric"
+response = requests.get(url)
+data = response.json()
+
+# -----------------------------
+# PROCESS DATA
+# -----------------------------
+dates = []
+temperatures = []
+
+for item in data["list"][:10]:
+    dates.append(item["dt_txt"])
+    temperatures.append(item["main"]["temp"])
+
+# -----------------------------
+# VISUALIZATION
+# -----------------------------
+plt.figure(figsize=(10, 5))
+plt.plot(dates, temperatures, marker='o')
+plt.xticks(rotation=45)
+plt.xlabel("Date & Time")
+plt.ylabel("Temperature (°C)")
+plt.title(f"Temperature Forecast for {CITY}")
+plt.tight_layout()
+plt.show()
+
+
+
+
+
+
+
+CODTECH Python Internship Report
+
+Intern Name: khushi sethi 
+Total Tasks: 4
+Task Status: Completed
+Completion Rate: 100%
+
+This report is automatically generated using Python.
+
+
+
+
+
+
+
+import nltk
+from nltk.chat.util import Chat, reflections
+
+pairs = [
+    ["hi|hello", ["Hello! How can I help you today?"]],
+    ["what is python", ["Python is a popular programming language."]],
+    ["what is machine learning", ["Machine learning allows systems to learn from data."]],
+    ["what is your name", ["I am a chatbot built using Python and NLP."]],
+    ["bye", ["Goodbye! Have a great day."]]
+]
+
+chatbot = Chat(pairs, reflections)
+
+print("Chatbot is running. Type 'bye' to exit.")
+chatbot.converse()
+
+
+
+
+
+
+
+
+
+
+
+
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score
+
+# -----------------------------
+# DATASET
+# -----------------------------
+data = {
+    "message": [
+        "Win a free phone now",
+        "Meeting at 10 AM",
+        "Congratulations you won a prize",
+        "Let's prepare for exams"
+    ],
+    "label": [1, 0, 1, 0]  # 1 = Spam, 0 = Not Spam
+}
+
+df = pd.DataFrame(data)
+
+# -----------------------------
+# FEATURE EXTRACTION
+# -----------------------------
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(df["message"])
+y = df["label"]
+
+# -----------------------------
+# TRAIN TEST SPLIT
+# -----------------------------
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# -----------------------------
+# MODEL TRAINING
+# -----------------------------
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+# -----------------------------
+# EVALUATION
+# -----------------------------
+predictions = model.predict(X_test)
+accuracy = accuracy_score(y_test, predictions)
+
+print("Model Accuracy:", accuracy)
