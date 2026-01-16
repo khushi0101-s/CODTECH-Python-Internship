@@ -1,0 +1,8 @@
+CODTECH Python Internship Report
+
+Intern Name: Khushi sethi
+Total Tasks: 4
+Task Status: Completed
+Completion Rate: 100%
+
+This report is automatically generated using Python.
